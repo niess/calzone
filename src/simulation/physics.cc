@@ -13,12 +13,14 @@
 #include "G4EmStandardPhysics_option3.hh"
 #include "G4EmStandardPhysics_option4.hh"
 #include "G4EmPenelopePhysics.hh"
+#include "G4HadronicProcessStore.hh"
 #include "G4HadronPhysicsFTFP_BERT.hh"
 #include "G4HadronPhysicsFTFP_BERT_HP.hh"
 #include "G4HadronPhysicsQGSP_BERT.hh"
 #include "G4HadronPhysicsQGSP_BERT_HP.hh"
 #include "G4HadronPhysicsQGSP_BIC.hh"
 #include "G4HadronPhysicsQGSP_BIC_HP.hh"
+#include "G4NuclearLevelData.hh"
 #include "G4ProcessTable.hh"
 #include "G4RunManager.hh"
 #include "G4StateManager.hh"
@@ -151,6 +153,11 @@ void PhysicsImpl::Update() {
                     break;
             }
         }
+
+        // Disable the verbosity of shared managers.
+        parameters->SetVerbose(0);
+        G4HadronicProcessStore::Instance()->SetVerbose(0);
+        G4NuclearLevelData::GetInstance()->GetParameters()->SetVerbose(0);
     }
 
     // Configure optional EM-physics (does not require a table re-build).
